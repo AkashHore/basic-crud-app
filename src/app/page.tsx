@@ -1,4 +1,4 @@
-import ToastButton from "@/components/Buttons/ToastButton";
+import UserCard from "@/components/UserCard";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -8,19 +8,12 @@ export const metadata: Metadata = {
 
 const page = () => {
   return (
-    <section className="grid h-dvh place-items-center">
-      <div className="space-y-12 text-center">
-        <div className="space-y-4 text-center">
-          <h1 className="text-4xl font-semibold">Welcome to</h1>
-          <h1 className="text-5xl font-semibold">The Basic CRUD Application</h1>
-        </div>
-        <h2 className="text-2xl">
-          A simple system for performing Create, Read, Update, and Delete
-          operations.
-        </h2>
-
-        <ToastButton />
-      </div>
+    <section className="grid grid-cols-1 place-items-center gap-8 pt-22 pb-8 md:grid-cols-2 lg:grid-cols-3">
+      <UserCard />
+      <UserCard />
+      <UserCard />
+      <UserCard />
+      <UserCard />
     </section>
   );
 };

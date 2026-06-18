@@ -2,14 +2,19 @@
 
 import { formSchema, FormType } from "@/lib/zodSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { LoaderIcon, UserPlusIcon } from "lucide-react";
+import { LoaderIcon, UserPenIcon, UserPlusIcon } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { Controller, useForm } from "react-hook-form";
 import { Button } from "./shadcnui/button";
 import { CardContent, CardFooter } from "./shadcnui/card";
 import { Field, FieldError, FieldLabel } from "./shadcnui/field";
 import { Input } from "./shadcnui/input";
 
+// type UserFormProps = {};
+
 const UserForm = () => {
+  const pathname = usePathname();
+
   const {
     handleSubmit,
     control,
@@ -24,7 +29,7 @@ const UserForm = () => {
     mode: "all",
   });
 
-  const createFormhandller = async (cuData: FormType) => {
+  const formhandller = async (cuData: FormType) => {
     await new Promise((r) => setTimeout(r, 1000));
 
     console.log(cuData);
@@ -34,7 +39,7 @@ const UserForm = () => {
 
   return (
     <form
-      onSubmit={handleSubmit(createFormhandller)}
+      onSubmit={handleSubmit(formhandller)}
       className=""
       noValidate>
       <CardContent className="grid gap-2 pb-4">
@@ -79,19 +84,34 @@ const UserForm = () => {
       </CardContent>
 
       <CardFooter>
-        <Button
-          type="submit"
-          className={"w-full"}
-          disabled={isSubmitting}>
-          {isSubmitting ?
-            <>
-              <LoaderIcon className="animate-spin" /> Creating..
-            </>
-          : <>
-              <UserPlusIcon /> Create
-            </>
-          }
-        </Button>
+        {pathname === "/create" ?
+          <Button
+            type="submit"
+            className={"w-full"}
+            disabled={isSubmitting}>
+            {isSubmitting ?
+              <>
+                <LoaderIcon className="animate-spin" /> Creating..
+              </>
+            : <>
+                <UserPlusIcon /> Create
+              </>
+            }
+          </Button>
+        : <Button
+            type="submit"
+            className={"w-full"}
+            disabled={isSubmitting}>
+            {isSubmitting ?
+              <>
+                <LoaderIcon className="animate-spin" /> Updating..
+              </>
+            : <>
+                <UserPenIcon /> Update
+              </>
+            }
+          </Button>
+        }
       </CardFooter>
     </form>
   );
