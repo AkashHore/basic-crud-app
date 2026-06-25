@@ -1,6 +1,8 @@
+import { UserTable } from "@generated/prisma/client";
 import { PenLineIcon } from "lucide-react";
+import Link from "next/link";
 import DeleteButton from "./DeleteButton";
-import { Button } from "./shadcnui/button";
+import { buttonVariants } from "./shadcnui/button";
 import {
   Card,
   CardDescription,
@@ -9,26 +11,30 @@ import {
   CardTitle,
 } from "./shadcnui/card";
 
-const UserCard = () => {
+type UserCardProps = {
+  ucData: UserTable;
+};
+
+const UserCard = ({ ucData }: UserCardProps) => {
   return (
     <Card className="w-sm">
       <CardHeader>
-        <CardTitle className="text-center text-2xl">Akash Hore</CardTitle>
+        <CardTitle className="text-center text-2xl">
+          {ucData.userName}
+        </CardTitle>
         <CardDescription className="text-center text-lg">
-          akasahhore@gmail.com
+          {ucData.userEmail}
         </CardDescription>
       </CardHeader>
 
       <CardFooter className="grid grid-cols-2 gap-4">
         <DeleteButton />
 
-        <Button
-          type="button"
-          variant={"outline"}
-          size={"lg"}
-          className="">
+        <Link
+          href={`/${ucData.userId}`}
+          className={buttonVariants({ variant: "outline", size: "lg" })}>
           <PenLineIcon /> Edit
-        </Button>
+        </Link>
       </CardFooter>
     </Card>
   );

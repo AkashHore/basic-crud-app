@@ -1,10 +1,12 @@
 "use client";
 
 import { formSchema, FormType } from "@/lib/zodSchema";
+import { createUser } from "@/server/createUser";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { LoaderIcon, UserPenIcon, UserPlusIcon } from "lucide-react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Controller, useForm } from "react-hook-form";
+import { toast } from "react-toastify";
 import { Button } from "./shadcnui/button";
 import { CardContent, CardFooter } from "./shadcnui/card";
 import { Field, FieldError, FieldLabel } from "./shadcnui/field";
@@ -13,6 +15,8 @@ import { Input } from "./shadcnui/input";
 // type UserFormProps = {};
 
 const UserForm = () => {
+  const { push } = useRouter();
+
   const pathname = usePathname();
 
   const {
@@ -32,9 +36,19 @@ const UserForm = () => {
   const formhandller = async (cuData: FormType) => {
     await new Promise((r) => setTimeout(r, 1000));
 
-    console.log(cuData);
+    if (pathname === "/create") {
+      const { isSuccuss, messege } = await createUser(cuData);
 
-    reset();
+      if (isSuccuss) {
+        reset();
+
+        toast.success(messege);
+
+        push("/");
+      } else {
+        toast.error(messege);
+      }
+    }
   };
 
   return (
