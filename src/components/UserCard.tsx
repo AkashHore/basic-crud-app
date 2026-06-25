@@ -28,7 +28,7 @@ const UserCard = ({ ucData }: UserCardProps) => {
       </CardHeader>
 
       <CardFooter className="grid grid-cols-2 gap-4">
-        <DeleteButton />
+        <DeleteButton userId={ucData.userId} />
 
         <Link
           href={`/${ucData.userId}`}
