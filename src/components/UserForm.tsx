@@ -2,6 +2,8 @@
 
 import { formSchema, FormType } from "@/lib/zodSchema";
 import { createUser } from "@/server/createUser";
+import { editUser } from "@/server/editUser";
+import { UserTable } from "@generated/prisma/client";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { LoaderIcon, UserPenIcon, UserPlusIcon } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
@@ -12,9 +14,11 @@ import { CardContent, CardFooter } from "./shadcnui/card";
 import { Field, FieldError, FieldLabel } from "./shadcnui/field";
 import { Input } from "./shadcnui/input";
 
-// type UserFormProps = {};
+type UserFormProps = {
+  editData: UserTable;
+};
 
-const UserForm = () => {
+const UserForm = ({ editData }: UserFormProps) => {
   const { push } = useRouter();
 
   const pathname = usePathname();
@@ -22,13 +26,13 @@ const UserForm = () => {
   const {
     handleSubmit,
     control,
-    formState: { isSubmitting },
+    formState: { isSubmitting, isDirty },
     reset,
   } = useForm({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      userName: "",
-      userEmail: "",
+      userName: editData.userName,
+      userEmail: editData.userEmail,
     },
     mode: "all",
   });
@@ -38,6 +42,18 @@ const UserForm = () => {
 
     if (pathname === "/create") {
       const { isSuccuss, messege } = await createUser(cuData);
+
+      if (isSuccuss) {
+        reset();
+
+        toast.success(messege);
+
+        push("/");
+      } else {
+        toast.error(messege);
+      }
+    } else {
+      const { isSuccuss, messege } = await editUser(editData.userId, cuData);
 
       if (isSuccuss) {
         reset();
@@ -115,7 +131,7 @@ const UserForm = () => {
         : <Button
             type="submit"
             className={"w-full"}
-            disabled={isSubmitting}>
+            disabled={isSubmitting || !isDirty}>
             {isSubmitting ?
               <>
                 <LoaderIcon className="animate-spin" /> Updating..

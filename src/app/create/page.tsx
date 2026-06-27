@@ -18,7 +18,7 @@ const page = () => {
 
         <Separator />
 
-        <UserForm />
+        <UserForm editData={{ userId: "", userEmail: "", userName: "" }} />
       </Card>
     </section>
   );
